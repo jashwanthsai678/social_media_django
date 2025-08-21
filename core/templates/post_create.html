@@ -1,0 +1,332 @@
+{% extends 'base.html' %}
+{% load bootstrap5 %}
+
+{% block content %}
+<div class="post-creation-container">
+  <div class="post-creation-card">
+    <div class="creation-header">
+      <div class="header-icon">
+        <i class="fas fa-edit"></i>
+      </div>
+      <h1>Create New Post</h1>
+      <p>Share your thoughts with the community</p>
+    </div>
+    
+    <form method="post" class="post-form">
+      {% csrf_token %}
+      
+      <div class="form-group">
+        <label for="id_content" class="form-label">What's on your mind?</label>
+        <div class="input-wrapper">
+          <textarea 
+            name="content" 
+            cols="40" 
+            rows="10" 
+            required 
+            id="id_content" 
+            class="post-content-input" 
+            placeholder="Share something interesting with your community..."
+            maxlength="1000"
+          >{% if form.content.value %}{{ form.content.value }}{% endif %}</textarea>
+          <div class="input-footer">
+            <div class="char-count">
+              <span id="char-counter">0</span>/1000
+            </div>
+          </div>
+        </div>
+        {% if form.content.errors %}
+          <div class="error-message">
+            {{ form.content.errors }}
+          </div>
+        {% endif %}
+      </div>
+      
+      <div class="form-actions">
+        <button type="button" class="action-btn secondary-btn" onclick="window.history.back();">
+          <i class="fas fa-arrow-left"></i>
+          Cancel
+        </button>
+        <button type="submit" class="action-btn primary-btn">
+          <i class="fas fa-paper-plane"></i>
+          Publish Post
+        </button>
+      </div>
+    </form>
+    
+    <div class="creation-tips">
+      <h3>Posting Tips</h3>
+      <ul>
+        <li><i class="fas fa-lightbulb"></i> Keep your post clear and concise</li>
+        <li><i class="fas fa-lightbulb"></i> Be respectful to other community members</li>
+        <li><i class="fas fa-lightbulb"></i> Use appropriate language</li>
+        <li><i class="fas fa-lightbulb"></i> Double-check before posting</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Main container */
+  .post-creation-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 80vh;
+    padding: 30px 20px;
+    background-color: #f0f2f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  /* Post creation card */
+  .post-creation-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    padding: 40px;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  /* Header section */
+  .creation-header {
+    text-align: center;
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e4e6eb;
+  }
+  
+  .header-icon {
+    font-size: 50px;
+    color: #1877f2;
+    margin-bottom: 15px;
+  }
+  
+  .creation-header h1 {
+    margin: 0 0 12px 0;
+    color: #1a1a1a;
+    font-weight: 700;
+    font-size: 28px;
+  }
+  
+  .creation-header p {
+    margin: 0;
+    color: #65676b;
+    font-size: 16px;
+  }
+  
+  /* Form elements */
+  .post-form {
+    margin-bottom: 30px;
+  }
+  
+  .form-group {
+    margin-bottom: 25px;
+  }
+  
+  .form-label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: #1a1a1a;
+    font-size: 16px;
+  }
+  
+  .input-wrapper {
+    position: relative;
+  }
+  
+  .post-content-input {
+    width: 100%;
+    min-height: 180px;
+    padding: 20px;
+    border: 2px solid #e4e6eb;
+    border-radius: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    resize: vertical;
+    transition: all 0.3s;
+    font-family: inherit;
+  }
+  
+  .post-content-input:focus {
+    outline: none;
+    border-color: #1877f2;
+    box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.15);
+  }
+  
+  .post-content-input::placeholder {
+    color: #8a8d91;
+  }
+  
+  .input-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+  
+  .char-count {
+    font-size: 14px;
+    color: #65676b;
+  }
+  
+  .char-count span {
+    font-weight: 600;
+  }
+  
+  /* Error message */
+  .error-message {
+    color: #e41e3f;
+    font-size: 14px;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background-color: rgba(228, 30, 63, 0.05);
+    border-radius: 6px;
+    border-left: 3px solid #e41e3f;
+  }
+  
+  /* Form actions */
+  .form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    gap: 15px;
+  }
+  
+  .action-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  
+  .primary-btn {
+    background: #1877f2;
+    color: white;
+  }
+  
+  .primary-btn:hover {
+    background: #166fe5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(24, 119, 242, 0.25);
+  }
+  
+  .secondary-btn {
+    background: #e4e6eb;
+    color: #1a1a1a;
+  }
+  
+  .secondary-btn:hover {
+    background: #d8dadf;
+    transform: translateY(-2px);
+  }
+  
+  /* Creation tips */
+  .creation-tips {
+    padding: 25px;
+    background-color: #f7f8fa;
+    border-radius: 12px;
+    border-left: 4px solid #1877f2;
+  }
+  
+  .creation-tips h3 {
+    margin: 0 0 18px 0;
+    color: #1a1a1a;
+    font-weight: 600;
+    font-size: 18px;
+  }
+  
+  .creation-tips ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  
+  .creation-tips li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    color: #65676b;
+    font-size: 15px;
+  }
+  
+  .creation-tips li:last-child {
+    margin-bottom: 0;
+  }
+  
+  .creation-tips li i {
+    color: #1877f2;
+    margin-right: 12px;
+    font-size: 14px;
+  }
+  
+  /* Responsive design */
+  @media (max-width: 768px) {
+    .post-creation-card {
+      padding: 30px 25px;
+    }
+    
+    .creation-header h1 {
+      font-size: 24px;
+    }
+    
+    .header-icon {
+      font-size: 40px;
+    }
+    
+    .form-actions {
+      flex-direction: column-reverse;
+    }
+    
+    .action-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .post-creation-container {
+      padding: 20px 15px;
+    }
+    
+    .post-creation-card {
+      padding: 25px 20px;
+    }
+  }
+</style>
+
+<script>
+  // Character counter functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    const textarea = document.getElementById('id_content');
+    const counter = document.getElementById('char-counter');
+    
+    if (textarea && counter) {
+      // Set initial count
+      counter.textContent = textarea.value.length;
+      
+      // Update count on input
+      textarea.addEventListener('input', function() {
+        counter.textContent = this.value.length;
+        
+        // Optional: Change color when approaching limit
+        if (this.value.length > 900) {
+          counter.style.color = '#e41e3f';
+        } else {
+          counter.style.color = '#65676b';
+        }
+      });
+    }
+  });
+</script>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+{% endblock %}

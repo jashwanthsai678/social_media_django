@@ -1,0 +1,383 @@
+{% extends 'base.html' %}
+{% load bootstrap5 %}
+
+{% block content %}
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-icon">
+        <i class="fas fa-user-circle"></i>
+      </div>
+      <h2>Welcome Back</h2>
+      <p>Sign in to continue to your account</p>
+    </div>
+    
+    <form method="post" class="login-form">
+      {% csrf_token %}
+      
+      <div class="form-group">
+        <label for="id_username">Username or Email</label>
+        <div class="input-group">
+          <span class="input-group-icon">
+            <i class="fas fa-user"></i>
+          </span>
+          <input type="text" name="username" autofocus autocapitalize="none" autocomplete="username" maxlength="150" required id="id_username" class="form-control" placeholder="Enter your username or email">
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="id_password">Password</label>
+        <div class="input-group">
+          <span class="input-group-icon">
+            <i class="fas fa-lock"></i>
+          </span>
+          <input type="password" name="password" autocomplete="current-password" required id="id_password" class="form-control" placeholder="Enter your password">
+        </div>
+        <div class="password-toggle">
+          <i class="fas fa-eye" id="togglePassword"></i>
+        </div>
+      </div>
+      
+      <button type="submit" class="login-btn">
+        <i class="fas fa-sign-in-alt"></i>
+        Sign In
+      </button>
+      
+      <div class="login-footer">
+        <p>Don't have an account? <a href="{% url 'signup' %}" class="signup-link">Create one here</a></p>
+      </div>
+    </form>
+    
+    <div class="login-divider">
+      <span>Or continue with</span>
+    </div>
+    
+    <div class="social-login">
+      <button class="social-btn google-btn">
+        <i class="fab fa-google"></i>
+        Google
+      </button>
+      <button class="social-btn facebook-btn">
+        <i class="fab fa-facebook-f"></i>
+        Facebook
+      </button>
+    </div>
+  </div>
+  
+  <div class="login-features">
+    <h3>Why join our community?</h3>
+    <div class="feature-list">
+      <div class="feature-item">
+        <i class="fas fa-users"></i>
+        <div>
+          <h4>Connect with others</h4>
+          <p>Join a growing community of like-minded people</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-share-alt"></i>
+        <div>
+          <h4>Share your thoughts</h4>
+          <p>Express yourself and share your ideas</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-bell"></i>
+        <div>
+          <h4>Stay updated</h4>
+          <p>Never miss important updates from your network</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Main container */
+  .login-container {
+    display: flex;
+    min-height: 80vh;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fa;
+    gap: 40px;
+  }
+  
+  /* Login card */
+  .login-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+  }
+  
+  /* Login header */
+  .login-header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  
+  .login-icon {
+    font-size: 48px;
+    color: #4a6cf7;
+    margin-bottom: 15px;
+  }
+  
+  .login-header h2 {
+    margin: 0 0 10px 0;
+    color: #2d3748;
+    font-weight: 700;
+  }
+  
+  .login-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 16px;
+  }
+  
+  /* Form elements */
+  .login-form {
+    margin-bottom: 25px;
+  }
+  
+  .form-group {
+    margin-bottom: 20px;
+    position: relative;
+  }
+  
+  .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #2d3748;
+  }
+  
+  .input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  
+  .input-group-icon {
+    position: absolute;
+    left: 15px;
+    z-index: 2;
+    color: #a0aec0;
+  }
+  
+  .form-control {
+    width: 100%;
+    padding: 12px 15px 12px 45px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s;
+  }
+  
+  .form-control:focus {
+    outline: none;
+    border-color: #4a6cf7;
+    box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.15);
+  }
+  
+  .password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 40px;
+    color: #a0aec0;
+    cursor: pointer;
+    z-index: 2;
+  }
+  
+  /* Login button */
+  .login-btn {
+    width: 100%;
+    padding: 14px;
+    background: #4a6cf7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .login-btn:hover {
+    background: #3451b2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(74, 108, 247, 0.25);
+  }
+  
+  /* Login footer */
+  .login-footer {
+    text-align: center;
+    margin-top: 20px;
+  }
+  
+  .login-footer p {
+    margin: 0;
+    color: #718096;
+  }
+  
+  .signup-link {
+    color: #4a6cf7;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  
+  .signup-link:hover {
+    text-decoration: underline;
+  }
+  
+  /* Divider */
+  .login-divider {
+    display: flex;
+    align-items: center;
+    margin: 25px 0;
+  }
+  
+  .login-divider::before,
+  .login-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+  }
+  
+  .login-divider span {
+    padding: 0 15px;
+    color: #718096;
+    font-size: 14px;
+  }
+  
+  /* Social login */
+  .social-login {
+    display: flex;
+    gap: 15px;
+  }
+  
+  .social-btn {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: white;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s;
+  }
+  
+  .social-btn:hover {
+    background: #f7fafc;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  }
+  
+  .google-btn {
+    color: #db4437;
+  }
+  
+  .facebook-btn {
+    color: #4267B2;
+  }
+  
+  /* Features section */
+  .login-features {
+    max-width: 400px;
+  }
+  
+  .login-features h3 {
+    color: #2d3748;
+    margin-bottom: 25px;
+    font-weight: 700;
+  }
+  
+  .feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .feature-item i {
+    font-size: 24px;
+    color: #4a6cf7;
+    margin-top: 4px;
+  }
+  
+  .feature-item h4 {
+    margin: 0 0 5px 0;
+    color: #2d3748;
+    font-weight: 600;
+  }
+  
+  .feature-item p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+  }
+  
+  /* Responsive design */
+  @media (max-width: 900px) {
+    .login-container {
+      flex-direction: column;
+      padding: 40px 20px;
+    }
+    
+    .login-features {
+      max-width: 450px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .login-card {
+      padding: 30px 25px;
+    }
+    
+    .social-login {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<script>
+  // Password visibility toggle
+  document.addEventListener('DOMContentLoaded', function() {
+    const togglePassword = document.querySelector('#togglePassword');
+    const password = document.querySelector('#id_password');
+    
+    if (togglePassword && password) {
+      togglePassword.addEventListener('click', function() {
+        // Toggle the type attribute
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        password.setAttribute('type', type);
+        
+        // Toggle the eye icon
+        this.classList.toggle('fa-eye');
+        this.classList.toggle('fa-eye-slash');
+      });
+    }
+  });
+</script>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+{% endblock %}

@@ -1,0 +1,491 @@
+{% load bootstrap5 %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ConnectHub - Social Media Feed</title>
+    {% bootstrap_css %}
+    {% load static %}
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+      :root {
+        --primary-color: #4a6cfa;
+        --secondary-color: #f8f9fa;
+        --accent-color: #7269ef;
+        --text-primary: #212529;
+        --text-secondary: #6c757d;
+        --border-color: #e6eef5;
+        --hover-color: #f0f5ff;
+      }
+      
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f5f7fb;
+        color: var(--text-primary);
+      }
+      
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.5rem;
+      }
+      
+      .navbar {
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      
+      .nav-link {
+        font-weight: 500;
+        margin: 0 5px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+      }
+      
+      .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+      }
+      
+      .main-container {
+        display: flex;
+        max-width: 1200px;
+        margin: 20px auto;
+        gap: 20px;
+      }
+      
+      .sidebar {
+        width: 280px;
+        flex-shrink: 0;
+      }
+      
+      .feed-container {
+        flex: 1;
+        min-width: 0;
+      }
+      
+      .widget {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
+        border: 1px solid var(--border-color);
+      }
+      
+      .user-profile-widget {
+        text-align: center;
+        padding: 25px 20px;
+      }
+      
+      .user-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 15px;
+        border: 3px solid var(--accent-color);
+      }
+      
+      .user-name {
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+      
+      .user-title {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+      }
+      
+      .stats-container {
+        display: flex;
+        justify-content: space-around;
+        border-top: 1px solid var(--border-color);
+        padding-top: 15px;
+        margin-top: 15px;
+      }
+      
+      .stat-item {
+        text-align: center;
+      }
+      
+      .stat-value {
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: var(--primary-color);
+      }
+      
+      .stat-label {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+      }
+      
+      .trending-topics li {
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+      
+      .trending-topics li:last-child {
+        border-bottom: none;
+      }
+      
+      .hashtag {
+        color: var(--primary-color);
+        font-weight: 500;
+      }
+      
+      .post-count {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+      }
+      
+      .post-card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
+        border: 1px solid var(--border-color);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      
+      .post-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      }
+      
+      .post-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+      
+      .post-avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 12px;
+      }
+      
+      .post-user-info {
+        flex: 1;
+      }
+      
+      .post-author {
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      
+      .post-time {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+      }
+      
+      .post-content {
+        margin-bottom: 15px;
+        line-height: 1.5;
+      }
+      
+      .post-image {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 15px;
+      }
+      
+      .post-actions {
+        display: flex;
+        border-top: 1px solid var(--border-color);
+        padding-top: 15px;
+      }
+      
+      .post-action {
+        display: flex;
+        align-items: center;
+        margin-right: 20px;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+      
+      .post-action:hover {
+        color: var(--primary-color);
+      }
+      
+      .post-action i {
+        margin-right: 5px;
+      }
+      
+      .search-form {
+        position: relative;
+      }
+      
+      .search-btn {
+        border-radius: 0 6px 6px 0;
+      }
+      
+      .create-post-btn {
+        background-color: var(--accent-color);
+        border-color: var(--accent-color);
+        border-radius: 8px;
+        padding: 8px 20px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+      
+      .create-post-btn:hover {
+        background-color: #6159d3;
+        border-color: #6159d3;
+        transform: translateY(-2px);
+      }
+      
+      .notification-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background-color: #ff5d5d;
+        color: white;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        font-size: 0.7rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      @media (max-width: 992px) {
+        .main-container {
+          flex-direction: column;
+        }
+        
+        .sidebar {
+          width: 100%;
+          order: 2;
+        }
+        
+        .feed-container {
+          order: 1;
+        }
+      }
+      
+      @media (max-width: 768px) {
+        .navbar-collapse {
+          margin-top: 15px;
+        }
+        
+        .search-form {
+          margin-top: 15px;
+          margin-bottom: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    {% bootstrap_messages %}
+    <header>
+      <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: var(--primary-color);">
+        <div class="container">
+          <a class="navbar-brand" href="{% url 'feed' %}">
+            <i class="fas fa-users me-2"></i>ConnectHub
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+              {% if user.is_authenticated %}
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'feed' %}">
+                    <i class="fas fa-home me-1"></i> Feed
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'post_create' %}">
+                    <i class="fas fa-plus-circle me-1"></i> New Post
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link position-relative" href="#">
+                    <i class="fas fa-bell me-1"></i>
+                    <span class="notification-badge">3</span>
+                  </a>
+                </li>
+              {% else %}
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'login' %}">
+                    <i class="fas fa-sign-in-alt me-1"></i> Login
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'signup' %}">
+                    <i class="fas fa-user-plus me-1"></i> Sign Up
+                  </a>
+                </li>
+              {% endif %}
+            </ul>
+            
+            <form class="d-flex search-form" role="search" action="{% url 'search_users' %}">
+              <input class="form-control me-0 rounded-end-0" type="search" placeholder="Search Users" aria-label="Search" name="q" />
+              <button class="btn btn-light rounded-start-0" type="submit">
+                <i class="fas fa-search"></i>
+              </button>
+            </form>
+            
+            {% if user.is_authenticated %}
+              <div class="dropdown ms-3">
+                <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
+                  <img src="https://ui-avatars.com/api/?name={{ user.username }}&background=7269ef&color=fff" alt="User" width="32" height="32" class="rounded-circle me-2">
+                  <span>{{ user.username }}</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end shadow" aria-labelledby="dropdownUser">
+                  <li><a class="dropdown-item" href="{% url 'user_profile' user.username %}">
+                    <i class="fas fa-user me-2"></i> Profile
+                  </a></li>
+                  <li><a class="dropdown-item" href="#">
+                    <i class="fas fa-cog me-2"></i> Settings
+                  </a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="{% url 'logout' %}">
+                    <i class="fas fa-sign-out-alt me-2"></i> Logout
+                  </a></li>
+                </ul>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </nav>
+    </header>
+    
+    <main class="container main-container my-4">
+      {% if user.is_authenticated %}
+      <aside class="sidebar">
+        <div class="widget user-profile-widget">
+          <img src="https://ui-avatars.com/api/?name={{ user.username }}&background=7269ef&color=fff&size=80" alt="User Avatar" class="user-avatar">
+          <h3 class="user-name">{{ user.get_full_name|default:user.username }}</h3>
+          <p class="user-title">@{{ user.username }}</p>
+          
+          <div class="stats-container">
+            <div class="stat-item">
+              <div class="stat-value">245</div>
+              <div class="stat-label">Posts</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">3.2k</div>
+              <div class="stat-label">Followers</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">487</div>
+              <div class="stat-label">Following</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="widget">
+          <h5>Trending Topics</h5>
+          <ul class="list-unstyled trending-topics">
+            <li>
+              <div class="hashtag">#WebDevelopment</div>
+              <div class="post-count">2.4k posts</div>
+            </li>
+            <li>
+              <div class="hashtag">#DesignInspiration</div>
+              <div class="post-count">1.8k posts</div>
+            </li>
+            <li>
+              <div class="hashtag">#TechNews</div>
+              <div class="post-count">1.5k posts</div>
+            </li>
+            <li>
+              <div class="hashtag">#Programming</div>
+              <div class="post-count">1.2k posts</div>
+           
+          </ul>
+        </div>
+        
+        <div class="widget">
+          <h5>Suggestions For You</h5>
+          <div class="suggestion-item d-flex align-items-center my-3">
+            <img src="https://ui-avatars.com/api/?name=Jane+Smith&background=4a6cfa&color=fff" alt="User" width="40" height="40" class="rounded-circle me-2">
+            <div class="flex-fill">
+              <div class="suggestion-name">Jane Smith</div>
+              <div class="suggestion-username text-muted small">@janesmith</div>
+            </div>
+            <button class="btn btn-sm btn-outline-primary">Follow</button>
+          </div>
+          <div class="suggestion-item d-flex align-items-center my-3">
+            <img src="https://ui-avatars.com/api/?name=Alex+Johnson&background=7269ef&color=fff" alt="User" width="40" height="40" class="rounded-circle me-2">
+            <div class="flex-fill">
+              <div class="suggestion-name">Alex Johnson</div>
+              <div class="suggestion-username text-muted small">@alexj</div>
+            </div>
+            <button class="btn btn-sm btn-outline-primary">Follow</button>
+          </div>
+          <div class="suggestion-item d-flex align-items-center my-3">
+            <img src="https://ui-avatars.com/api/?name=Maria+Garcia&background=17a2b8&color=fff" alt="User" width="40" height="40" class="rounded-circle me-2">
+            <div class="flex-fill">
+              <div class="suggestion-name">Maria Garcia</div>
+              <div class="suggestion-username text-muted small">@maria</div>
+            </div>
+            <button class="btn btn-sm btn-outline-primary">Follow</button>
+          </div>
+        </div>
+      </aside>
+      {% endif %}
+      
+      <section class="feed-container">
+        {% block content %}
+        <!-- Example post for demonstration -->
+        <div class="post-card">
+          <div class="post-header">
+            <img src="https://ui-avatars.com/api/?name=Sarah+Williams&background=6f42c1&color=fff" alt="User" class="post-avatar">
+            <div class="post-user-info">
+              <div class="post-author">Sarah Williams</div>
+              <div class="post-time">3 hours ago</div>
+            </div>
+            <div class="dropdown">
+              <button class="btn btn-sm" type="button" data-bs-toggle="dropdown">
+                <i class="fas fa-ellipsis-h"></i>
+              </button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#"><i class="fas fa-bookmark me-2"></i> Save Post</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fas fa-share me-2"></i> Share</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-flag me-2"></i> Report</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="post-content">
+            <p>Just launched my new portfolio website! Built with Django and Bootstrap. Check it out and let me know what you think! 🚀</p>
+            <p>#WebDevelopment #Django #Portfolio</p>
+          </div>
+          <img src="https://via.placeholder.com/600x300?text=Portfolio+Screenshot" alt="Post image" class="post-image">
+          <div class="post-actions">
+            <div class="post-action">
+              <i class="far fa-heart"></i>
+              <span>124</span>
+            </div>
+            <div class="post-action">
+              <i class="far fa-comment"></i>
+              <span>23</span>
+            </div>
+            <div class="post-action">
+              <i class="far fa-bookmark"></i>
+              <span>Save</span>
+            </div>
+            <div class="post-action ms-auto">
+              <i class="fas fa-share"></i>
+              <span>Share</span>
+            </div>
+          </div>
+        </div>
+        {% endblock %}
+      </section>
+    </main>
+    
+    {% bootstrap_javascript %}
+  </body>
+</html>

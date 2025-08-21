@@ -1,0 +1,244 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="profile-container">
+  <div class="profile-header">
+    <div class="profile-avatar">
+      <div class="avatar-circle">
+        {{ profile_user.username|first|upper }}
+      </div>
+    </div>
+    <div class="profile-info">
+      <h1>{{ profile_user.username }}'s Profile</h1>
+      <p class="profile-bio">Join the community to see {{ profile_user.username }}'s full profile and content</p>
+    </div>
+  </div>
+
+  <div class="auth-required-card">
+    <div class="auth-icon">
+      <i class="fas fa-lock"></i>
+    </div>
+    <h2>Profile Locked</h2>
+    <p>You need to be logged in to view this profile</p>
+    <div class="auth-actions">
+      <a href="{% url 'login' %}" class="auth-btn login-btn">
+        <i class="fas fa-sign-in-alt"></i> Log In
+      </a>
+      <a href="{% url 'signup' %}" class="auth-btn signup-btn">
+        <i class="fas fa-user-plus"></i> Sign Up
+      </a>
+    </div>
+  </div>
+
+  <div class="profile-preview">
+    <h3>What you'll see after logging in:</h3>
+    <div class="preview-features">
+      <div class="preview-item">
+        <i class="fas fa-user"></i>
+        <span>Full profile information</span>
+      </div>
+      <div class="preview-item">
+        <i class="fas fa-images"></i>
+        <span>User's posts and activity</span>
+      </div>
+      <div class="preview-item">
+        <i class="fas fa-comments"></i>
+        <span>Interaction with user's content</span>
+      </div>
+      <div class="preview-item">
+        <i class="fas fa-users"></i>
+        <span>Community connections</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Main container */
+  .profile-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+  }
+
+  /* Profile header */
+  .profile-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+    border-radius: 12px;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .avatar-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: bold;
+    margin-right: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .profile-info h1 {
+    margin: 0 0 8px 0;
+    font-weight: 700;
+  }
+
+  .profile-bio {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 16px;
+  }
+
+  /* Auth required card */
+  .auth-required-card {
+    text-align: center;
+    padding: 40px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+  }
+
+  .auth-icon {
+    font-size: 48px;
+    color: #6e8efb;
+    margin-bottom: 20px;
+  }
+
+  .auth-required-card h2 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-weight: 600;
+  }
+
+  .auth-required-card p {
+    margin: 0 0 25px 0;
+    color: #666;
+    font-size: 16px;
+  }
+
+  .auth-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .auth-btn {
+    padding: 12px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .login-btn {
+    background: #6e8efb;
+    color: white;
+    border: 2px solid #6e8efb;
+  }
+
+  .login-btn:hover {
+    background: #5a7dfa;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(110, 142, 251, 0.3);
+  }
+
+  .signup-btn {
+    background: white;
+    color: #6e8efb;
+    border: 2px solid #6e8efb;
+  }
+
+  .signup-btn:hover {
+    background: #f8f9ff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(110, 142, 251, 0.2);
+  }
+
+  /* Profile preview */
+  .profile-preview {
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .profile-preview h3 {
+    margin: 0 0 20px 0;
+    text-align: center;
+    color: #333;
+    font-weight: 600;
+  }
+
+  .preview-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  .preview-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f8f9ff;
+    border-radius: 8px;
+    transition: transform 0.2s;
+  }
+
+  .preview-item:hover {
+    transform: translateY(-3px);
+    background: #eef1ff;
+  }
+
+  .preview-item i {
+    font-size: 20px;
+    color: #6e8efb;
+    width: 30px;
+    text-align: center;
+  }
+
+  .preview-item span {
+    color: #444;
+    font-weight: 500;
+  }
+
+  /* Responsive design */
+  @media (max-width: 600px) {
+    .profile-header {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .avatar-circle {
+      margin-right: 0;
+      margin-bottom: 15px;
+    }
+    
+    .auth-actions {
+      flex-direction: column;
+    }
+    
+    .preview-features {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+{% endblock %}

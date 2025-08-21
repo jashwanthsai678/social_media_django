@@ -1,0 +1,396 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="search-results-container">
+  <div class="search-header">
+    <div class="search-icon">
+      <i class="fas fa-search"></i>
+    </div>
+    <h1>Search Results</h1>
+    <p class="search-query">For "{{ query }}"</p>
+  </div>
+
+  {% if users %}
+  <div class="results-stats">
+    <p>Found <span class="count">{{ users|length }}</span> user{{ users|length|pluralize }}</p>
+  </div>
+
+  <div class="users-list">
+    {% for user in users %}
+    <div class="user-card">
+      <div class="user-avatar">
+        {{ user.username|first|upper }}
+      </div>
+      <div class="user-info">
+        <h3 class="username">
+          <a href="{% url 'user_profile' user.username %}">{{ user.username }}</a>
+        </h3>
+        <p class="member-since">Member since {{ user.date_joined|date:"M Y" }}</p>
+      </div>
+      <div class="user-actions">
+        <a href="{% url 'user_profile' user.username %}" class="view-profile-btn">
+          <i class="fas fa-user"></i>
+          View Profile
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="no-results">
+    <div class="no-results-icon">
+      <i class="fas fa-user-slash"></i>
+    </div>
+    <h2>No users found</h2>
+    <p>We couldn't find any users matching "{{ query }}"</p>
+    <div class="suggestions">
+      <h3>Suggestions:</h3>
+      <ul>
+        <li>Try different keywords</li>
+        <li>Check for spelling errors</li>
+        <li>Use more general terms</li>
+      </ul>
+    </div>
+    <a href="{% url 'search' %}" class="search-again-btn">
+      <i class="fas fa-search"></i>
+      Try Another Search
+    </a>
+  </div>
+  {% endif %}
+
+  <div class="search-tips">
+    <h3>Search Tips</h3>
+    <div class="tips-grid">
+      <div class="tip">
+        <i class="fas fa-font"></i>
+        <h4>Try partial matches</h4>
+        <p>Search for parts of usernames to find more results</p>
+      </div>
+      <div class="tip">
+        <i class="fas fa-low-vision"></i>
+        <h4>Check your spelling</h4>
+        <p>Even small typos can affect your search results</p>
+      </div>
+      <div class="tip">
+        <i class="fas fa-search-plus"></i>
+        <h4>Be specific</h4>
+        <p>More specific queries yield better results</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Main container */
+  .search-results-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+  }
+
+  /* Search header */
+  .search-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+    border-radius: 16px;
+    color: white;
+  }
+
+  .search-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+    opacity: 0.9;
+  }
+
+  .search-header h1 {
+    margin: 0 0 10px 0;
+    font-weight: 700;
+    font-size: 32px;
+  }
+
+  .search-query {
+    margin: 0;
+    font-size: 18px;
+    opacity: 0.9;
+  }
+
+  /* Results stats */
+  .results-stats {
+    margin-bottom: 25px;
+    padding: 15px 20px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #6e8efb;
+  }
+
+  .results-stats p {
+    margin: 0;
+    color: #495057;
+    font-size: 16px;
+  }
+
+  .count {
+    font-weight: 700;
+    color: #6e8efb;
+  }
+
+  /* Users list */
+  .users-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .user-card {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .user-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .user-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-right: 20px;
+    flex-shrink: 0;
+  }
+
+  .user-info {
+    flex-grow: 1;
+  }
+
+  .username {
+    margin: 0 0 6px 0;
+    font-weight: 600;
+  }
+
+  .username a {
+    color: #212529;
+    text-decoration: none;
+  }
+
+  .username a:hover {
+    color: #6e8efb;
+    text-decoration: underline;
+  }
+
+  .member-since {
+    margin: 0;
+    color: #6c757d;
+    font-size: 14px;
+  }
+
+  .user-actions {
+    flex-shrink: 0;
+  }
+
+  .view-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background-color: #6e8efb;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    transition: background-color 0.3s;
+  }
+
+  .view-profile-btn:hover {
+    background-color: #5a7dfa;
+    color: white;
+    text-decoration: none;
+  }
+
+  /* No results */
+  .no-results {
+    text-align: center;
+    padding: 40px 20px;
+    margin-bottom: 40px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .no-results-icon {
+    font-size: 64px;
+    color: #dee2e6;
+    margin-bottom: 20px;
+  }
+
+  .no-results h2 {
+    margin: 0 0 15px 0;
+    color: #495057;
+    font-weight: 600;
+  }
+
+  .no-results p {
+    margin: 0 0 30px 0;
+    color: #6c757d;
+    font-size: 16px;
+  }
+
+  .suggestions {
+    text-align: left;
+    max-width: 400px;
+    margin: 0 auto 30px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+  }
+
+  .suggestions h3 {
+    margin: 0 0 15px 0;
+    color: #495057;
+    font-size: 18px;
+  }
+
+  .suggestions ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #6c757d;
+  }
+
+  .suggestions li {
+    margin-bottom: 8px;
+  }
+
+  .suggestions li:last-child {
+    margin-bottom: 0;
+  }
+
+  .search-again-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .search-again-btn:hover {
+    color: white;
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(110, 142, 251, 0.3);
+  }
+
+  /* Search tips */
+  .search-tips {
+    padding: 30px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .search-tips h3 {
+    margin: 0 0 25px 0;
+    text-align: center;
+    color: #495057;
+    font-weight: 600;
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  .tip {
+    text-align: center;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+  }
+
+  .tip i {
+    font-size: 32px;
+    color: #6e8efb;
+    margin-bottom: 15px;
+  }
+
+  .tip h4 {
+    margin: 0 0 10px 0;
+    color: #495057;
+    font-weight: 600;
+  }
+
+  .tip p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 14px;
+  }
+
+  /* Responsive design */
+  @media (max-width: 768px) {
+    .user-card {
+      flex-direction: column;
+      text-align: center;
+      padding: 25px;
+    }
+    
+    .user-avatar {
+      margin-right: 0;
+      margin-bottom: 15px;
+    }
+    
+    .user-info {
+      margin-bottom: 15px;
+    }
+    
+    .tips-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .search-header {
+      padding: 20px;
+    }
+    
+    .search-header h1 {
+      font-size: 26px;
+    }
+    
+    .search-query {
+      font-size: 16px;
+    }
+    
+    .user-avatar {
+      width: 50px;
+      height: 50px;
+      font-size: 20px;
+    }
+  }
+</style>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+{% endblock %}

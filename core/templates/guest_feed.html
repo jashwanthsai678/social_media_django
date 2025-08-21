@@ -1,0 +1,323 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="feed-container">
+  <div class="feed-header">
+    <h2>Community Feed</h2>
+    <p>See what others are sharing</p>
+  </div>
+
+  {% for post in posts %}
+  <div class="post-card">
+    <div class="post-header">
+      <div class="user-info">
+        <div class="avatar">
+          {{ post.user.username|first|upper }}
+        </div>
+        <div class="user-details">
+          <a href="{% url 'guest_profile' post.user.username %}" class="username">{{ post.user.username }}</a>
+          <span class="post-time">{{ post.created_at|timesince }} ago</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-content">
+      <p>{{ post.content }}</p>
+    </div>
+
+    <div class="post-actions">
+      <button class="action-btn like-btn">
+        <i class="fas fa-heart"></i>
+        <span>{{ post.likes.count }}</span>
+      </button>
+      <button class="action-btn comment-btn">
+        <i class="fas fa-comment"></i>
+        <span>Comment</span>
+      </button>
+      <button class="action-btn share-btn">
+        <i class="fas fa-share"></i>
+        <span>Share</span>
+      </button>
+    </div>
+
+    {% if post.comments.exists %}
+    <div class="comments-section">
+      <h4>Comments</h4>
+      {% for comment in post.comments.all %}
+      <div class="comment">
+        <div class="comment-avatar">
+          {{ comment.user.username|first|upper }}
+        </div>
+        <div class="comment-content">
+          <div class="comment-header">
+            <a href="#" class="comment-author">{{ comment.user.username }}</a>
+            <span class="comment-time">{{ comment.created_at|timesince }} ago</span>
+          </div>
+          <p>{{ comment.content }}</p>
+          {% if comment.user == request.user %}
+          <div class="comment-actions">
+            <a href="{% url 'comment_delete' comment.pk %}" class="delete-comment">Delete</a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+
+  <div class="auth-prompt">
+    <p>Please <a href="{% url 'login' %}">login</a> or <a href="{% url 'signup' %}">signup</a> to interact with posts.</p>
+  </div>
+</div>
+
+<style>
+  /* Feed Container */
+  .feed-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+  }
+
+  /* Feed Header */
+  .feed-header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .feed-header h2 {
+    color: #1a1a1a;
+    margin-bottom: 5px;
+    font-weight: 700;
+  }
+
+  .feed-header p {
+    color: #65676b;
+    font-size: 16px;
+  }
+
+  /* Post Card */
+  .post-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  /* Post Header */
+  .post-header {
+    padding: 15px;
+    border-bottom: 1px solid #e4e6eb;
+  }
+
+  .user-info {
+    display: flex;
+    align-items: center;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #3b5998;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 10px;
+  }
+
+  .user-details {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .username {
+    font-weight: 600;
+    color: #050505;
+    text-decoration: none;
+  }
+
+  .username:hover {
+    text-decoration: underline;
+  }
+
+  .post-time {
+    font-size: 12px;
+    color: #65676b;
+  }
+
+  /* Post Content */
+  .post-content {
+    padding: 15px;
+  }
+
+  .post-content p {
+    margin: 0;
+    line-height: 1.5;
+    color: #050505;
+    font-size: 16px;
+  }
+
+  /* Post Actions */
+  .post-actions {
+    display: flex;
+    padding: 10px 15px;
+    border-top: 1px solid #e4e6eb;
+    border-bottom: 1px solid #e4e6eb;
+  }
+
+  .action-btn {
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    padding: 8px 12px;
+    margin-right: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #65676b;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+  }
+
+  .action-btn:hover {
+    background-color: #f2f2f2;
+  }
+
+  .action-btn i {
+    margin-right: 5px;
+  }
+
+  .like-btn:hover {
+    color: #f3425f;
+  }
+
+  .comment-btn:hover {
+    color: #3b5998;
+  }
+
+  .share-btn:hover {
+    color: #45bd62;
+  }
+
+  /* Comments Section */
+  .comments-section {
+    padding: 15px;
+  }
+
+  .comments-section h4 {
+    margin: 0 0 15px 0;
+    color: #65676b;
+    font-size: 16px;
+  }
+
+  .comment {
+    display: flex;
+    margin-bottom: 15px;
+  }
+
+  .comment:last-child {
+    margin-bottom: 0;
+  }
+
+  .comment-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #3b5998;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12px;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+
+  .comment-content {
+    background-color: #f0f2f5;
+    padding: 10px 15px;
+    border-radius: 18px;
+    flex-grow: 1;
+  }
+
+  .comment-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+
+  .comment-author {
+    font-weight: 600;
+    color: #050505;
+    text-decoration: none;
+    margin-right: 8px;
+    font-size: 13px;
+  }
+
+  .comment-author:hover {
+    text-decoration: underline;
+  }
+
+  .comment-time {
+    font-size: 11px;
+    color: #65676b;
+  }
+
+  .comment-content p {
+    margin: 0;
+    font-size: 14px;
+    color: #050505;
+    line-height: 1.4;
+  }
+
+  .comment-actions {
+    margin-top: 5px;
+  }
+
+  .delete-comment {
+    font-size: 12px;
+    color: #f3425f;
+    text-decoration: none;
+  }
+
+  .delete-comment:hover {
+    text-decoration: underline;
+  }
+
+  /* Auth Prompt */
+  .auth-prompt {
+    text-align: center;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .auth-prompt p {
+    margin: 0;
+    color: #65676b;
+  }
+
+  .auth-prompt a {
+    color: #3b5998;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .auth-prompt a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+{% endblock %}

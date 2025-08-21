@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% load bootstrap5 %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+      <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header py-4 bg-primary text-white text-center rounded-top-3">
+          <h2 class="mb-0">
+            <i class="fas fa-user-edit me-2"></i>Change Your Username
+          </h2>
+        </div>
+        <div class="card-body p-5">
+          <div class="alert alert-info border-0 rounded-3 mb-4">
+            <div class="d-flex">
+              <div class="me-3">
+                <i class="fas fa-info-circle fa-2x"></i>
+              </div>
+              <div>
+                <h5 class="alert-heading">Good to know</h5>
+                <p class="mb-0">Your username is how you'll appear to other users on the platform. Choose something that represents you well!</p>
+              </div>
+            </div>
+          </div>
+          
+          <form method="post" class="needs-validation" novalidate>
+            {% csrf_token %}
+            
+            <div class="mb-4">
+              <label for="id_username" class="form-label fw-semibold">New Username</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-at text-primary"></i>
+                </span>
+                <input 
+                  type="text" 
+                  name="username" 
+                  class="form-control form-control-lg py-2" 
+                  id="id_username" 
+                  placeholder="Enter your new username" 
+                  required
+                  value="{{ form.username.value|default:'' }}"
+                >
+              </div>
+              {% if form.username.errors %}
+                <div class="text-danger mt-2">
+                  {% for error in form.username.errors %}
+                    <div class="d-flex align-items-center">
+                      <i class="fas fa-exclamation-circle me-2"></i>
+                      <span>{{ error }}</span>
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+              <div class="form-text">You can use letters, numbers, and underscores. 150 characters or fewer.</div>
+            </div>
+            
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg py-2 rounded-2 fw-semibold">
+                <i class="fas fa-check-circle me-2"></i>Update Username
+              </button>
+              <a href="{% url 'user_profile' user.username %}" class="btn btn-outline-secondary btn-lg py-2 rounded-2">
+                <i class="fas fa-arrow-left me-2"></i>Back to Profile
+              </a>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer py-3 bg-light text-center rounded-bottom-3">
+          <p class="mb-0 text-muted">Need help? <a href="#" class="text-decoration-none">Contact support</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+}
+
+.form-control:focus {
+  border-color: #4a6cfa;
+  box-shadow: 0 0 0 0.25rem rgba(74, 108, 250, 0.25);
+}
+
+.btn {
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(to right, #4a6cfa, #7269ef);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(to right, #3a5cea, #6159d3);
+  transform: translateY(-2px);
+}
+
+.rounded-3 {
+  border-radius: 1rem !important;
+}
+
+.rounded-top-3 {
+  border-top-left-radius: 1rem !important;
+  border-top-right-radius: 1rem !important;
+}
+
+.rounded-bottom-3 {
+  border-bottom-left-radius: 1rem !important;
+  border-bottom-right-radius: 1rem !important;
+}
+</style>
+
+<script>
+// Basic validation for the form
+(function () {
+  'use strict'
+  
+  // Fetch the form we want to apply custom Bootstrap validation styles to
+  var form = document.querySelector('.needs-validation')
+  
+  // Loop over them and prevent submission
+  if (form) {
+    form.addEventListener('submit', function (event) {
+      if (!form.checkValidity()) {
+        event.preventDefault()
+        event.stopPropagation()
+      }
+      
+      form.classList.add('was-validated')
+    }, false)
+  }
+})()
+</script>
+{% endblock %}
